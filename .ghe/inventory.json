@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "cliVersion": "3.3.0",
+  "cliVersion": "3.5.0",
   "features": {
     "features/rails_jwt_order.feature": {
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
@@ -150,9 +150,9 @@
     {
       "filePath": "app/runtime/runtime_schema.rb",
       "type": "test",
-      "checksum": "0ced7b4a3884b4c3bb98cebd293dfb32912e2577e4b2540263e69b721b0c23fa",
+      "checksum": "998013b1b9b087c6bb98a09acbb5e62af3170e5dd8ed1a73d38783c9f00b0b89",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "app/runtime/runtime_telemetry.rb",
@@ -290,9 +290,9 @@
     {
       "filePath": "features/step_definitions/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_steps.rb",
       "type": "test",
-      "checksum": "46e2695f587fdd70e83d2194f5cee1244d33e700fb0cb624a3c746dbcbd96871",
+      "checksum": "f1cbfe40a62346f39910db4a8670e181206bbf24a2051340990218ec8fb8b206",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "features/support/env.rb",
@@ -325,37 +325,51 @@
     {
       "filePath": "frontend/src/api/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api-client.test.ts",
       "type": "test",
-      "checksum": "c6587da07314d1372f36144fbe779d73b8c2a634acfa2643651843da1e44bb3c",
+      "checksum": "56513c47d6c5ffeeab90f4bad5233f5d22439eb5088f5194b6f3dcd877b3c318",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/api/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api-client.ts",
       "type": "test",
-      "checksum": "fa31fa7cf5e2b2d91ac79784ae22c7c68280d8cf0314a1ac1622d04a1d458e93",
+      "checksum": "94b476b4282faae2e9aa6b58c038f2a7e476111f805f8c52fbc7b78ab1f66343",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
+    },
+    {
+      "filePath": "frontend/src/api/auth.ts",
+      "type": "test",
+      "checksum": "a4e7c3ed3379c028c1e83060f5f2ac72105a8ef10f632436928f5d7ce64e2151",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/components/AutenticacionJwtYCreacionDePedidosEnRails7ApiPanel.test.tsx",
       "type": "test",
-      "checksum": "362e898a4c5710a2d6bdca3d1ce04684f190c2349bc0c37a9c4a13a768a5825d",
+      "checksum": "22367dedefb9183338bb3fd922035ba43ffc56abd8d597c828384a35f01c8b61",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/components/AutenticacionJwtYCreacionDePedidosEnRails7ApiPanel.tsx",
       "type": "test",
-      "checksum": "60da9aab56dd6c0558f113bfe994b187871894883c29583f290a70886b2aab84",
+      "checksum": "a7b45507e66fd8d9d49dc658f58fe17eb3760adc85e8dc6439c9bae6b02363c9",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
+    },
+    {
+      "filePath": "frontend/src/components/SignInPanel.tsx",
+      "type": "test",
+      "checksum": "e3821de12f4c41ff12d828a155f8ba829b93838147abeaa0e49fbd152878e80b",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/main.tsx",
       "type": "test",
-      "checksum": "bf0511af01799811cc01624642b8e32d3593290971b61973ea23cbd33b883903",
+      "checksum": "4c6282db207bbf983759825242895e1ba84926e3f694700700d528b1f7d7b093",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/setupTests.ts",
@@ -367,16 +381,16 @@
     {
       "filePath": "frontend/src/store/autenticacionJwtYCreacionDePedidosEnRails7ApiSlice.test.ts",
       "type": "test",
-      "checksum": "c952fdcc5ee020eec6615f3f3c6a5aeb51ca123bb5347f41d3c7fd6e639d8693",
+      "checksum": "e74fa1858b9f282d203ad1e206266d1c19ec7a50d546cfed1088ba4a15e6e364",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/store/autenticacionJwtYCreacionDePedidosEnRails7ApiSlice.ts",
       "type": "test",
-      "checksum": "cb9e06c6dca16dc9fdf990ea5d363ec89b839c14ec59844f0a9b38ba3aca4216",
+      "checksum": "1efd74b052d765d39b46978ae521c128eedcb71980864dee0473ff17df0d9447",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-26T12:42:41.480Z"
     },
     {
       "filePath": "frontend/src/store/store.ts",

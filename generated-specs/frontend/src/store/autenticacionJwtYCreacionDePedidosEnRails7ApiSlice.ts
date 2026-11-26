@@ -1,13 +1,21 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { CommandName, CommandResult, createAutenticacionJwtYCreacionDePedidosEnRails7ApiClient, AutenticacionJwtYCreacionDePedidosEnRails7ApiClient } from '../api/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api-client';
+import { CommandName, CommandResult, createAutenticacionJwtYCreacionDePedidosEnRails7ApiClient, AutenticacionJwtYCreacionDePedidosEnRails7ApiClient, AutenticacionJwtYCreacionDePedidosEnRails7ApiItem, Page } from '../api/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api-client';
 
 export interface AutenticacionJwtYCreacionDePedidosEnRails7ApiState {
   events: CommandResult[];
+  items: AutenticacionJwtYCreacionDePedidosEnRails7ApiItem[];
+  total: number;
   status: 'idle' | 'loading' | 'failed';
   error: string | null;
 }
 
-const initialState: AutenticacionJwtYCreacionDePedidosEnRails7ApiState = { events: [], status: 'idle', error: null };
+const initialState: AutenticacionJwtYCreacionDePedidosEnRails7ApiState = { events: [], items: [], total: 0, status: 'idle', error: null };
+
+/** Reads the tenant's Autenticación JWT y Creación de Pedidos en Rails 7 API aggregates (the List query). */
+export const loadAutenticacionJwtYCreacionDePedidosEnRails7ApiItems = createAsyncThunk<Page<AutenticacionJwtYCreacionDePedidosEnRails7ApiItem>, Record<string, string> | undefined, { extra: { clients: { autenticacionJwtYCreacionDePedidosEnRails7Api: AutenticacionJwtYCreacionDePedidosEnRails7ApiClient } } }>(
+  'autenticacionJwtYCreacionDePedidosEnRails7Api/load',
+  (filters, { extra }) => extra.clients.autenticacionJwtYCreacionDePedidosEnRails7Api.list(filters ?? {})
+);
 
 export interface ExecuteArgs {
   id: string;
@@ -36,6 +44,13 @@ const autenticacionJwtYCreacionDePedidosEnRails7ApiSlice = createSlice({
       })
       .addCase(executeCommand.rejected, (state, action) => {
         state.status = 'failed';
+        state.error = action.error.message ?? 'Request failed';
+      })
+      .addCase(loadAutenticacionJwtYCreacionDePedidosEnRails7ApiItems.fulfilled, (state, action) => {
+        state.items = action.payload.items;
+        state.total = action.payload.total;
+      })
+      .addCase(loadAutenticacionJwtYCreacionDePedidosEnRails7ApiItems.rejected, (state, action) => {
         state.error = action.error.message ?? 'Request failed';
       });
   }

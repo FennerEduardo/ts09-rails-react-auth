@@ -9,7 +9,7 @@ Given(/^que un cliente realiza POST a `\/api\/v1\/users\/sign_in` con credencial
   pending
 end
 
-Then(/^Rails API responde con HTTP 200 y el Header `Authorization: Bearer <jwt_token>`$/) do
+Then(/^Rails API responde con HTTP 200 y el Header `Authorization: Bearer (.*)`$/) do
   # Pending: drive @aggregate (or the HTTP API) and assert the outcome.
   pending
 end
