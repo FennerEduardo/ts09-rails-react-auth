@@ -1,13 +1,13 @@
 {
   "version": "2",
-  "cliVersion": "3.5.0",
+  "cliVersion": "3.6.0",
   "features": {
     "features/rails_jwt_order.feature": {
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
       "contracts": {
         "contracts/rails-jwt-order/ADR-AutenticacionJwtYCreacionDePedidosEnRails7Api.md": "0b9853602b0ca48a814a065f3d4881aa26c85161556bad0779ef896f6b16a169",
-        "contracts/rails-jwt-order/openapi.json": "11b1d33057ba5af74ca236a755e9bfe8d136e1fc3d149f349a200237a73638f4",
-        "openapi.json": "2a3859898057aa3fbee8adacb09c56646e354ba3ff922d30496552b568149345",
+        "contracts/rails-jwt-order/openapi.json": "86f045554e87feb3374e98684cf66f161c31346e80700952696dbb49e178664c",
+        "openapi.json": "eec263f19335ae978fdad4f4edb38f49348ad2cf938c35ffa4d896070a80b5b4",
         "contracts/rails-jwt-order/asyncapi.json": "3cce4290eac3047cc60a6a72fea622722ff993c42137b8a902fbad93fb395e4f",
         "asyncapi.json": "eeb89d71bcebb63c1d62a57253f49752788868a4d7ac2d89b9c313d99f23441f"
       }
@@ -24,9 +24,9 @@
     {
       "filePath": ".env.example",
       "type": "config",
-      "checksum": "bd2e25ffdab0da176ac0b2877ff7cc8b53150a16c1cb6a9c03e8f5543cfdd346",
+      "checksum": "3a1d8eb87ec3fc496f987ca1266f4ec2c1ce024bdc01e19c5c3e3c2e29013e40",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-03T13:48:49.488Z"
+      "generatedAt": "2026-11-28T09:47:30.620Z"
     },
     {
       "filePath": ".rspec",
@@ -150,9 +150,9 @@
     {
       "filePath": "app/runtime/runtime_schema.rb",
       "type": "test",
-      "checksum": "998013b1b9b087c6bb98a09acbb5e62af3170e5dd8ed1a73d38783c9f00b0b89",
+      "checksum": "1cc828d0d7d19d6c125240b97a0313926784cd69e6a036dad59ba02290c0551e",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-26T12:42:41.480Z"
+      "generatedAt": "2026-11-28T09:47:30.620Z"
     },
     {
       "filePath": "app/runtime/runtime_telemetry.rb",
@@ -255,9 +255,9 @@
     {
       "filePath": "contracts/rails-jwt-order/openapi.json",
       "type": "openapi",
-      "checksum": "11b1d33057ba5af74ca236a755e9bfe8d136e1fc3d149f349a200237a73638f4",
+      "checksum": "86f045554e87feb3374e98684cf66f161c31346e80700952696dbb49e178664c",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-28T09:47:30.620Z"
     },
     {
       "filePath": "cucumber.yml",
@@ -437,9 +437,9 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "2a3859898057aa3fbee8adacb09c56646e354ba3ff922d30496552b568149345",
+      "checksum": "eec263f19335ae978fdad4f4edb38f49348ad2cf938c35ffa4d896070a80b5b4",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-11-28T09:47:30.620Z"
     },
     {
       "filePath": "prompts/backend-agent.md",
