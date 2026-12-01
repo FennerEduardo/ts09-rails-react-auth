@@ -9,11 +9,11 @@ Project requiring structured implementation matching Gherkin specification.
 ## Decisions
 - **Architecture Style**: Monolith Architecture (MVC / Monolithic) (monolith)
 - **Primary Backend Language**: ruby
-- **Backend Framework**: rails (Ruby 3.3+)
-- **ORM / Persistence**: ruby-orm (active_record ^7.1)
-- **Validation**: active-model (active_model)
+- **Backend Framework**: rails (Ruby 3.4+ (Rails ~> 8.1.0))
+- **ORM / Persistence**: ruby-orm (activerecord ~> 8.1.0)
+- **Validation**: active-model (activemodel)
 - **Authentication**: jwt-bcrypt (bcrypt cost factor 12, JWT TTL 3600s)
-- **Backend Testing Framework**: rspec (rspec-rails ^6.1)
+- **Backend Testing Framework**: rspec (rspec-rails ~> 7.1)
 - **Frontend Framework**: react
 - **Frontend Language**: javascript
 - **Frontend Bundler**: vite
