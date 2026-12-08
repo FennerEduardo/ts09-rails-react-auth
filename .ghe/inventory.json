@@ -6,8 +6,8 @@
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
       "contracts": {
         "contracts/rails-jwt-order/ADR-AutenticacionJwtYCreacionDePedidosEnRails7Api.md": "6484d167ff8dc51d552ba096e8ef417d340ea30b86801be36dca874bdc19f091",
-        "contracts/rails-jwt-order/openapi.json": "86f045554e87feb3374e98684cf66f161c31346e80700952696dbb49e178664c",
-        "openapi.json": "eec263f19335ae978fdad4f4edb38f49348ad2cf938c35ffa4d896070a80b5b4",
+        "contracts/rails-jwt-order/openapi.json": "827c7a22013d7c88c3651621bd4b9882b8af776ccf7eeeebe120c460957e8d4d",
+        "openapi.json": "352256b80a563f2245eea4b728bf1a051dd89f263debc3278262dcde49113a11",
         "contracts/rails-jwt-order/asyncapi.json": "3cce4290eac3047cc60a6a72fea622722ff993c42137b8a902fbad93fb395e4f",
         "asyncapi.json": "eeb89d71bcebb63c1d62a57253f49752788868a4d7ac2d89b9c313d99f23441f"
       }
@@ -255,9 +255,9 @@
     {
       "filePath": "contracts/rails-jwt-order/openapi.json",
       "type": "openapi",
-      "checksum": "86f045554e87feb3374e98684cf66f161c31346e80700952696dbb49e178664c",
+      "checksum": "827c7a22013d7c88c3651621bd4b9882b8af776ccf7eeeebe120c460957e8d4d",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-28T09:47:30.620Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "cucumber.yml",
@@ -339,9 +339,9 @@
     {
       "filePath": "frontend/src/api/auth.ts",
       "type": "test",
-      "checksum": "a4e7c3ed3379c028c1e83060f5f2ac72105a8ef10f632436928f5d7ce64e2151",
+      "checksum": "25b39a3ccd7ea110767045e3df94201b114a8b82bc69231f111954b366924bab",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-26T12:42:41.480Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "frontend/src/components/AutenticacionJwtYCreacionDePedidosEnRails7ApiPanel.test.tsx",
@@ -360,16 +360,16 @@
     {
       "filePath": "frontend/src/components/SignInPanel.tsx",
       "type": "test",
-      "checksum": "e3821de12f4c41ff12d828a155f8ba829b93838147abeaa0e49fbd152878e80b",
+      "checksum": "ec7247e90207968db18de00f9aab1241919a89f4175ae542da6346cb4ae2a60d",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-26T12:42:41.480Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "frontend/src/main.tsx",
       "type": "test",
-      "checksum": "4c6282db207bbf983759825242895e1ba84926e3f694700700d528b1f7d7b093",
+      "checksum": "9405bc6c48790dd2fb5fd41c1e8e7763496a393abdb9357cb1a7732d3bd564d8",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-26T12:42:41.480Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "frontend/src/setupTests.ts",
@@ -416,9 +416,9 @@
     {
       "filePath": "frontend/vite.config.ts",
       "type": "test",
-      "checksum": "fcd047ac9f225a8a55fb19f2f29f5c91dad0560ecfdb714be494914244bec20f",
+      "checksum": "d2932cb5fb6591be7fa19eda10d879553e0f1eddb4e7da91e1bff5284209c88f",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "Gemfile",
@@ -437,9 +437,9 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "eec263f19335ae978fdad4f4edb38f49348ad2cf938c35ffa4d896070a80b5b4",
+      "checksum": "352256b80a563f2245eea4b728bf1a051dd89f263debc3278262dcde49113a11",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-11-28T09:47:30.620Z"
+      "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
       "filePath": "prompts/backend-agent.md",
