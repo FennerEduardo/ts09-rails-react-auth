@@ -1,6 +1,6 @@
 {
   "version": "2",
-  "cliVersion": "3.7.0",
+  "cliVersion": "3.8.0",
   "features": {
     "features/rails_jwt_order.feature": {
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
@@ -59,9 +59,9 @@
     {
       "filePath": "app/controllers/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_controller.rb",
       "type": "test",
-      "checksum": "294b715a4c8ddd0c8eb2514d07a2378efae5a6f3ab816c6ad33518d28f19fd6b",
+      "checksum": "fe0f7deb920fca619e379606b261ad63e67a306184311a262ed4443377ca78c3",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-11T01:42:37.517Z"
     },
     {
       "filePath": "app/domain/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_aggregate.rb",
@@ -92,6 +92,13 @@
       "generatedAt": "2026-10-25T05:56:20.623Z"
     },
     {
+      "filePath": "app/domain/unknown_command_error.rb",
+      "type": "test",
+      "checksum": "178e3cf449d7b43b5c0d2e06c18f6e906ebd8706e461d4fbf3e4de38c390241f",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-12-11T01:42:37.517Z"
+    },
+    {
       "filePath": "app/runtime/broker_delivery.rb",
       "type": "test",
       "checksum": "c2620cbad3bb2f1e59a6c79e76cbba7738acd30b2e13ad92e719f93783b0b743",
@@ -108,9 +115,9 @@
     {
       "filePath": "app/runtime/command_service.rb",
       "type": "test",
-      "checksum": "142cafabf5b3c5ca9caef70ee7b49a2c0e54491e81e910ab14f8a80b2c57d570",
+      "checksum": "70db804f91cfe26c276a650c98abcf4c798c8e5b362bc9c4b02fc22c7d7df177",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-11T01:42:37.517Z"
     },
     {
       "filePath": "app/runtime/event_broker.rb",
@@ -269,9 +276,9 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "ca160fb4bc97aa215dc2354676e0ee9c7530354749885870a64d9a851a1d60ac",
+      "checksum": "28dba82e7d241a8dd76ce84d93b2f9f3e8f2218a6f1a0176ec0a3e9146540086",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-01T23:27:47.331Z"
+      "generatedAt": "2026-12-11T01:42:37.517Z"
     },
     {
       "filePath": "Dockerfile",
@@ -442,25 +449,11 @@
       "generatedAt": "2026-12-08T06:47:22.676Z"
     },
     {
-      "filePath": "prompts/backend-agent.md",
+      "filePath": "prompts/rails-jwt-order/brief.md",
       "type": "prompt",
-      "checksum": "98b3316eb8a543aaeba4ca291de12a4e183a955bb2598928ab10c96f6c73d859",
+      "checksum": "ff2cbf0e59eed8a258f9df5d14e5a6ee9a54e7880c6391317318982b004d0070",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
-    },
-    {
-      "filePath": "prompts/domain-agent.md",
-      "type": "prompt",
-      "checksum": "80c4f8a43141d353845f25371a668b360ac8c14c8af9c8fecf6a7d630743f1e0",
-      "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
-    },
-    {
-      "filePath": "prompts/qa-agent.md",
-      "type": "prompt",
-      "checksum": "3b3e59be3b3ea6c44d3aed5ad60317544b9d0da9b3490c443b7352ddf4e9d598",
-      "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-11T01:42:37.517Z"
     },
     {
       "filePath": "Rakefile",
@@ -472,9 +465,9 @@
     {
       "filePath": "seed.sql",
       "type": "fixture",
-      "checksum": "7687b98118f82dd9a4804fceb4e249238bbee6904aef171b204848b36ce3964e",
+      "checksum": "2aa6af5ea6f7779ed2a82774bc305f3f42a1f3f4466ad4a291384f3ec1fcfa24",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-11T01:42:37.517Z"
     },
     {
       "filePath": "spec/domain/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_aggregate_spec.rb",

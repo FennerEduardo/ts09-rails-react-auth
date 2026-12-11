@@ -27,6 +27,8 @@ class AutenticacionJwtYCreacionDePedidosEnRails7ApiController < ApplicationContr
                                         idempotency_key: request.headers["Idempotency-Key"], traceparent: request.headers["traceparent"],
                                         aggregate_type: "AutenticacionJwtYCreacionDePedidosEnRails7Api")
     render json: result.to_h, status: STATUS.fetch(result.status, :ok)
+  rescue UnknownCommandError => e
+    render json: { detail: e.message }, status: :not_found
   rescue DomainValidationError => e
     render json: { detail: e.message }, status: :unprocessable_entity
   end

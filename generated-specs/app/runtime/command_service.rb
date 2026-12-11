@@ -25,6 +25,8 @@ class CommandService
 
     aggregate_type ||= DEFAULT_AGGREGATE
     raise DomainValidationError, "Unknown aggregate type #{aggregate_type}" unless AGGREGATES.key?(aggregate_type)
+    # 3.8.0 S-07: an Idempotency-Key replays only the same command on the same aggregate.
+    idempotency_key = "#{aggregate_type}|#{aggregate_id}|#{command}|#{idempotency_key}" if idempotency_key && !idempotency_key.empty?
 
     parent = RuntimeTelemetry.context_from(traceparent)
     span = RuntimeTelemetry.tracer.start_span("#{aggregate_type}.#{command}", with_parent: parent, kind: :internal,
@@ -70,7 +72,7 @@ class CommandService
     row = tx.exec_params("SELECT state, version FROM #{@s}.ghk_aggregates WHERE tenant_id = $1 AND aggregate_type = $2 AND id = $3 FOR UPDATE",
                          [tenant_id, aggregate_type, aggregate_id]).first
     aggregate = row ? kind[:aggregate].restore(aggregate_id, row["state"], row["version"].to_i) : kind[:aggregate].new(aggregate_id)
-    raise DomainValidationError, "Unknown command #{command}" unless kind[:commands].include?(command)
+    raise UnknownCommandError, "Unknown command #{command}" unless kind[:commands].include?(command)
 
     event = aggregate.public_send(command, kind[:command].new(id: aggregate_id, payload: payload || {}))
     tx.exec_params("INSERT INTO #{@s}.ghk_aggregates (tenant_id, aggregate_type, id, state, version) VALUES ($1, $2, $3, $4, $5) " \
