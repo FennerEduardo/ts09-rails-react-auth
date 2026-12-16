@@ -1,4 +1,5 @@
 {
+  "$schema": "https://unpkg.com/gherkin-ai@3.8/schemas/state/inventory.schema.json",
   "version": "2",
   "cliVersion": "3.8.0",
   "features": {
@@ -17,9 +18,9 @@
     {
       "filePath": ".dockerignore",
       "type": "test",
-      "checksum": "699f15b6b4cb29cc661b989d9fc678ad933c64aca6abc006bb8fd0baf921e981",
+      "checksum": "f3311187296d18ed3609562c09b630433c46edd29ec673085ae300eccea140cc",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-16T03:44:11.704Z"
     },
     {
       "filePath": ".env.example",
@@ -451,9 +452,9 @@
     {
       "filePath": "prompts/rails-jwt-order/brief.md",
       "type": "prompt",
-      "checksum": "ff2cbf0e59eed8a258f9df5d14e5a6ee9a54e7880c6391317318982b004d0070",
+      "checksum": "a95c6fd2d073b86b1fe1ed624d6552eb3f339a0b5ab75cf8ab15f00a20ef1b59",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-11T01:42:37.517Z"
+      "generatedAt": "2026-12-16T03:44:11.704Z"
     },
     {
       "filePath": "Rakefile",
