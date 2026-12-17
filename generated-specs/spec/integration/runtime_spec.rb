@@ -78,6 +78,14 @@ RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api runtime (PostgreSQ
     expect(count("ghk_idempotency", "key = $1", ["k-fail"])).to eq(0)
   end
 
+  it "IT2b refuses the same idempotency key with another body instead of replaying it (PD-02)" do
+    send = ->(body) { service.handle(tenant_id: "t1", aggregate_id: "agg-r", command: command, payload: { "ghk_probe" => body }, idempotency_key: "key-r") }
+    send.call("first body")
+    expect(send.call("first body").status).to eq("replayed")
+    expect(send.call("another body").status).to eq("key-reused")
+    expect(count("ghk_outbox", "aggregate_id = $1", ["agg-r"])).to eq(1)
+  end
+
   it "IT2 five concurrent requests with one idempotency key produce one effect and identical responses" do
     results = Array.new(5) { Thread.new { service.handle(tenant_id: "t1", aggregate_id: "agg-1", command: command, idempotency_key: "key-1") } }.map(&:value)
     expect(count("ghk_outbox")).to eq(1)

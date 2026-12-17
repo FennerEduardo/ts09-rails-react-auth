@@ -13,6 +13,20 @@ module JwtTenant
 
   # Tenant claim of a valid token (signature, exp, nbf checked), else nil.
   def tenant_from(authorization, secret = ENV.fetch("JWT_SECRET", ""))
+    tenant = claims_from(authorization, secret)&.dig(TENANT_CLAIM)
+    tenant.is_a?(String) && !tenant.strip.empty? ? tenant : nil
+  end
+
+  # The roles and permissions of a valid token (a list, or a text separated by commas or spaces): the contract's
+  # roles and permissions decide who runs a command.
+  def caller_from(authorization, secret = ENV.fetch("JWT_SECRET", ""))
+    claims = claims_from(authorization, secret) || {}
+    list = ->(value) { value.is_a?(Array) ? value.map(&:to_s) : value.to_s.split(/[\s,]+/).reject(&:empty?) }
+    { roles: list.call(claims["roles"]), permissions: list.call(claims["permissions"]) }
+  end
+
+  # The claims of a valid token (signature, exp, nbf checked), else nil.
+  def claims_from(authorization, secret = ENV.fetch("JWT_SECRET", ""))
     return nil if secret.to_s.empty? || !authorization.to_s.match?(/\ABearer /i)
 
     head, body, sig = authorization.to_s[7..].strip.split(".")
@@ -28,8 +42,7 @@ module JwtTenant
     return nil if claims["exp"].is_a?(Numeric) && now >= claims["exp"]
     return nil if claims["nbf"].is_a?(Numeric) && now < claims["nbf"]
 
-    tenant = claims[TENANT_CLAIM]
-    tenant.is_a?(String) && !tenant.strip.empty? ? tenant : nil
+    claims.is_a?(Hash) ? claims : nil
   rescue JSON::ParserError, ArgumentError, NoMethodError
     nil
   end

@@ -7,8 +7,8 @@
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
       "contracts": {
         "contracts/rails-jwt-order/ADR-AutenticacionJwtYCreacionDePedidosEnRails7Api.md": "6484d167ff8dc51d552ba096e8ef417d340ea30b86801be36dca874bdc19f091",
-        "contracts/rails-jwt-order/openapi.json": "827c7a22013d7c88c3651621bd4b9882b8af776ccf7eeeebe120c460957e8d4d",
-        "openapi.json": "352256b80a563f2245eea4b728bf1a051dd89f263debc3278262dcde49113a11",
+        "contracts/rails-jwt-order/openapi.json": "385a87fc33c95dafdf1a47935d6296dabc3ec2f0c3ea892513a87168f29ec686",
+        "openapi.json": "6840eb359631d46ae8e2b409f673f7c13bae571c43962cc77de9e806f21f23f0",
         "contracts/rails-jwt-order/asyncapi.json": "3cce4290eac3047cc60a6a72fea622722ff993c42137b8a902fbad93fb395e4f",
         "asyncapi.json": "eeb89d71bcebb63c1d62a57253f49752788868a4d7ac2d89b9c313d99f23441f"
       }
@@ -46,9 +46,9 @@
     {
       "filePath": "app/auth/jwt_tenant.rb",
       "type": "test",
-      "checksum": "063009090a0aa57b2044e4928c3893e059c1019a6bcc14ba68f2ae165b7538f9",
+      "checksum": "d29c826965a756aac49d1f47bdce9de571ef2908dbfaa67c2d51c9656bb30c9c",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "app/controllers/application_controller.rb",
@@ -60,9 +60,9 @@
     {
       "filePath": "app/controllers/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_controller.rb",
       "type": "test",
-      "checksum": "fe0f7deb920fca619e379606b261ad63e67a306184311a262ed4443377ca78c3",
+      "checksum": "97eb07a3cbc425d02795ec52cf1ab462c83607ec6be40c74b99debea3b32570b",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-11T01:42:37.517Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "app/domain/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_aggregate.rb",
@@ -116,9 +116,16 @@
     {
       "filePath": "app/runtime/command_service.rb",
       "type": "test",
-      "checksum": "70db804f91cfe26c276a650c98abcf4c798c8e5b362bc9c4b02fc22c7d7df177",
+      "checksum": "2a03020333eae57cd4d688bcdc984136da6ec32760a8d99b62a0ae8692c6edaa",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-11T01:42:37.517Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
+    },
+    {
+      "filePath": "app/runtime/contract.rb",
+      "type": "test",
+      "checksum": "a8370cd53fc089d5bc51e495928806405d1512b079424dbc73b1cb08ec17d471",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "app/runtime/event_broker.rb",
@@ -126,6 +133,13 @@
       "checksum": "1b568341480572917c3f209501deaa28bdfeeefb2296fe359d7ccb1010517301",
       "feature": "features/rails_jwt_order.feature",
       "generatedAt": "2026-10-25T05:56:20.623Z"
+    },
+    {
+      "filePath": "app/runtime/forbidden_error.rb",
+      "type": "test",
+      "checksum": "39eb9d466537b835477581e58b957719d9bd2b5f8b14b12b8cd44dd4e817ac77",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "app/runtime/inbox_consumer.rb",
@@ -140,6 +154,13 @@
       "checksum": "c7b8eaf042768f8333858b118f8ff3ac01528b4abadd226931d1c8600428ef1d",
       "feature": "features/rails_jwt_order.feature",
       "generatedAt": "2026-10-25T05:56:20.623Z"
+    },
+    {
+      "filePath": "app/runtime/payload_validation_error.rb",
+      "type": "test",
+      "checksum": "622f50d6df784f846ad4b8b3d0dc2f9397f01c2f58bc975558bd261cb513da87",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "app/runtime/pub_sub_broker.rb",
@@ -263,9 +284,9 @@
     {
       "filePath": "contracts/rails-jwt-order/openapi.json",
       "type": "openapi",
-      "checksum": "827c7a22013d7c88c3651621bd4b9882b8af776ccf7eeeebe120c460957e8d4d",
+      "checksum": "385a87fc33c95dafdf1a47935d6296dabc3ec2f0c3ea892513a87168f29ec686",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-08T06:47:22.676Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "cucumber.yml",
@@ -445,9 +466,9 @@
     {
       "filePath": "openapi.json",
       "type": "openapi",
-      "checksum": "352256b80a563f2245eea4b728bf1a051dd89f263debc3278262dcde49113a11",
+      "checksum": "6840eb359631d46ae8e2b409f673f7c13bae571c43962cc77de9e806f21f23f0",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-08T06:47:22.676Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "prompts/rails-jwt-order/brief.md",
@@ -480,16 +501,16 @@
     {
       "filePath": "spec/integration/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_http_spec.rb",
       "type": "test",
-      "checksum": "3487a76e505f25b76c5490434c11ccd9f1f3dcec2b8af31b9690e3839c2a8704",
+      "checksum": "c442f227c9e3af8e8da171538dbd442c4cb77a42a1c85271b33916951db1a158",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "spec/integration/runtime_spec.rb",
       "type": "test",
-      "checksum": "feead493244dae869670e9d0015c2e6a3592cb729783a9706f20e4511b518260",
+      "checksum": "afab5087b3ec2ed6d67db594340a5791b927243f6709f84160667ec4da908707",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     },
     {
       "filePath": "spec/rails_helper.rb",
@@ -501,9 +522,16 @@
     {
       "filePath": "spec/requests/autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api_spec.rb",
       "type": "test",
-      "checksum": "d4be68f2ade090b823e8616c910876193df5e770cb87d8d7098553c43d9fe317",
+      "checksum": "f01482af6243a21412bb61e9de6926b63322891ac8014f5799612c359d65f72d",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-10-25T05:56:20.623Z"
+      "generatedAt": "2026-12-17T15:05:29.648Z"
+    },
+    {
+      "filePath": "spec/runtime/contract_spec.rb",
+      "type": "test",
+      "checksum": "b7c903893cc213e51be4a72b79585a5bf6af5c33e3f5ab8e7d8fad341f439f7e",
+      "feature": "features/rails_jwt_order.feature",
+      "generatedAt": "2026-12-17T15:05:29.648Z"
     }
   ],
   "executions": []

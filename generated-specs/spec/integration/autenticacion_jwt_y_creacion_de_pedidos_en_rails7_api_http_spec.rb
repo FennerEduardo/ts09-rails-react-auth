@@ -3,6 +3,11 @@
 # HTTP contract of the application layer against PostgreSQL (needs DATABASE_URL).
 RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api HTTP application layer", :integration, type: :request do
   secret = "integration-test-secret-with-32-chars!"
+  access = JSON.parse("{\"roles\":[],\"permissions\":[]}")
+  body = JSON.parse("{}")
+  # A required field of the first command (422 without it), and whether it needs a role or permission (403).
+  required = nil
+  guarded = false
 
   around do |example|
     previous = ENV["JWT_SECRET"]
@@ -21,10 +26,10 @@ RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api HTTP application l
     post url, headers: { "X-Tenant-Id" => tenant }
     expect(response).to have_http_status(:unauthorized)
 
-    headers = { "Authorization" => "Bearer #{JwtTenant.sign({ JwtTenant::TENANT_CLAIM => tenant }, secret)}", "Idempotency-Key" => SecureRandom.hex(8), "X-Tenant-Id" => "someone-else" }
-    post url, headers: headers
+    headers = { "Authorization" => "Bearer #{JwtTenant.sign({ JwtTenant::TENANT_CLAIM => tenant }.merge(access), secret)}", "Idempotency-Key" => SecureRandom.hex(8), "X-Tenant-Id" => "someone-else" }
+    post url, params: body, as: :json, headers: headers
     expect(response).to have_http_status(:accepted)
-    post url, headers: headers
+    post url, params: body, as: :json, headers: headers
     expect(response).to have_http_status(:ok)
     expect(response.parsed_body["status"]).to eq("replayed")
 

@@ -2,6 +2,11 @@
 
 RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api API", type: :request do
   secret = "unit-test-secret-with-at-least-32-chars"
+  access = JSON.parse("{\"roles\":[],\"permissions\":[]}")
+  body = JSON.parse("{}")
+  # A required field of the first command (422 without it), and whether it needs a role or permission (403).
+  required = nil
+  guarded = false
 
   fake = Class.new do
     attr_reader :calls
@@ -35,14 +40,15 @@ RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api API", type: :reque
   end
 
   it "runs a command for the token tenant" do
-    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", params: { source: "api-test" }, as: :json,
-                                                   headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }).merge("X-Tenant-Id" => "someone-else")
+    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", params: body.merge("source" => "api-test"), as: :json,
+                                                   headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }.merge(access)).merge("X-Tenant-Id" => "someone-else")
     expect(response).to have_http_status(:accepted)
-    expect(commands.calls.last).to eq(["acme", "agg-api", "process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", { "source" => "api-test" }])
+    expect(commands.calls.last).to eq(["acme", "agg-api", "process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", body.merge("source" => "api-test")])
   end
 
   it "returns 200 for an idempotent replay" do
-    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }).merge("Idempotency-Key" => "seen")
+    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", params: body, as: :json,
+                                                   headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }.merge(access)).merge("Idempotency-Key" => "seen")
     expect(response).to have_http_status(:ok)
   end
 
@@ -54,8 +60,21 @@ RSpec.describe "AutenticacionJwtYCreacionDePedidosEnRails7Api API", type: :reque
     end
   end
 
-  it "maps domain validation errors to 422" do
-    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/does_not_exist", headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" })
+  it "answers 404 for an unknown command" do
+    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/does_not_exist", headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }.merge(access))
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it "answers 422 with every field for a payload that breaks the contract" do
+    skip "the first command has no required field" unless required
+    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", params: {}, as: :json, headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" }.merge(access))
     expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body["errors"]).to include({ "field" => required, "rule" => "required", "message" => "#{required} is required" })
+  end
+
+  it "answers 403 to a token without the contract's roles" do
+    skip "the first command needs no role or permission" unless guarded
+    post "/api/v1/autenticacion-jwt-y-creacion-de-pedidos-en-rails7-api/agg-api/process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api", params: body, as: :json, headers: bearer.call({ JwtTenant::TENANT_CLAIM => "acme" })
+    expect(response).to have_http_status(:forbidden)
   end
 end

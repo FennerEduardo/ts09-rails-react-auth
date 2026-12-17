@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "digest"
 require "json"
 require "securerandom"
 
@@ -58,16 +59,35 @@ class CommandService
 
   private
 
+  # 3.8.0 PD-02: the fingerprint of a command's body (keys sorted), kept with its Idempotency-Key. The same key with
+  # another body is refused (key-reused, 422) instead of answering the first request's result.
+  def body_fingerprint(payload)
+    canonical = lambda do |value|
+      case value
+      when Hash then value.map { |k, v| [k.to_s, canonical.call(v)] }.sort_by(&:first).to_h
+      when Array then value.map { |v| canonical.call(v) }
+      else value
+      end
+    end
+    Digest::SHA256.hexdigest(JSON.generate(canonical.call(payload || {})))[0, 32]
+  end
+
   def execute(tx, aggregate_type, tenant_id, aggregate_id, command, payload, key, traceparent)
     kind = AGGREGATES.fetch(aggregate_type)
     if key
+      # 3.8.0 PD-02: the body's fingerprint goes in a row of its own (<key>#body); the response keeps its shape.
+      body = body_fingerprint(payload)
       claim = tx.exec_params("INSERT INTO #{@s}.ghk_idempotency (tenant_id, key, status) VALUES ($1, $2, 'PROCESSING') ON CONFLICT DO NOTHING", [tenant_id, key])
       if claim.cmd_tuples.zero?
+        seen = tx.exec_params("SELECT status, response FROM #{@s}.ghk_idempotency WHERE tenant_id = $1 AND key = $2", [tenant_id, "#{key}#body"]).first
+        return Result.new(status: "key-reused", aggregate_id: aggregate_id) if seen && seen["status"] != body
+
         row = tx.exec_params("SELECT status, response FROM #{@s}.ghk_idempotency WHERE tenant_id = $1 AND key = $2", [tenant_id, key]).first
         return Result.new(**JSON.parse(row["response"], symbolize_names: true).merge(status: "replayed")) if row && row["status"] == "COMPLETED"
 
         return Result.new(status: "in-progress", aggregate_id: aggregate_id)
       end
+      tx.exec_params("INSERT INTO #{@s}.ghk_idempotency (tenant_id, key, status) VALUES ($1, $2, $3)", [tenant_id, "#{key}#body", body])
     end
     row = tx.exec_params("SELECT state, version FROM #{@s}.ghk_aggregates WHERE tenant_id = $1 AND aggregate_type = $2 AND id = $3 FOR UPDATE",
                          [tenant_id, aggregate_type, aggregate_id]).first
