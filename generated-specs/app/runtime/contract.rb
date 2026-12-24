@@ -10,7 +10,7 @@ require "json"
 module Contract
   CONTRACTS = JSON.parse("{\"AutenticacionJwtYCreacionDePedidosEnRails7Api\":{\"fields\":[],\"commands\":{\"process_autenticacion_jwt_y_creacion_de_pedidos_en_rails7_api\":{\"fields\":[],\"roles\":[],\"permissions\":[],\"deletes\":false}},\"list\":{\"roles\":[],\"permissions\":[],\"public\":false},\"get\":{\"roles\":[],\"permissions\":[],\"public\":false},\"grants\":{},\"owner\":null,\"queries\":{},\"schedules\":[]}}")
   CURRENCY_SCALES = JSON.parse("{\"BIF\":0,\"CLP\":0,\"DJF\":0,\"GNF\":0,\"ISK\":0,\"JPY\":0,\"KMF\":0,\"KRW\":0,\"PYG\":0,\"RWF\":0,\"UGX\":0,\"UYI\":0,\"VND\":0,\"VUV\":0,\"XAF\":0,\"XOF\":0,\"XPF\":0,\"BHD\":3,\"IQD\":3,\"JOD\":3,\"KWD\":3,\"LYD\":3,\"OMR\":3,\"TND\":3,\"CLF\":4,\"UYW\":4}").freeze
-  CURRENCY_FIELDS = ["currency","moneda","currency_code"].freeze
+  CURRENCY_FIELDS = ["currency","moneda","divisa","currency_code","currencyCode","Currency","Moneda","Divisa","CurrencyCode"].freeze
   EMAIL = /\A[^\s@]+@[^\s@]+\.[^\s@]+\z/
   UUID = /\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\z/i
   MONEY = /\A-?\d{1,18}(\.\d+)?\z/
@@ -113,6 +113,7 @@ module Contract
           unless v.is_a?(String) && MONEY.match?(v) && v.split(".", 2)[1].to_s.length <= scale
             fail_with.call(kind, "must be an amount as text with at most #{scale} decimals, e.g. \"1250.00\"")
           end
+        when "unsigned" then fail_with.call(kind, "must not be negative") if v.to_s.strip.start_with?("-")
         when "currency" then fail_with.call(kind, "must be an ISO 4217 currency code, e.g. \"COP\"") unless v.is_a?(String) && CURRENCY.match?(v)
         end
       end

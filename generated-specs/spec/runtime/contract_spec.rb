@@ -3,7 +3,7 @@
 # The runtime contract (app/runtime/contract.rb): field rules, roles and money, without a database.
 RSpec.describe Contract do
   op = { "fields" => [
-    { "name" => "amount", "rules" => %w[required money] },
+    { "name" => "amount", "rules" => %w[required money unsigned] },
     { "name" => "currency", "rules" => %w[required currency] },
     { "name" => "email", "rules" => ["email"] },
     { "name" => "id", "rules" => ["uuid"] },
@@ -21,6 +21,7 @@ RSpec.describe Contract do
   it "lists every broken field" do
     expect(rules_of.call({ "currency" => "usd", "email" => "x", "id" => "1", "count" => 0, "kind" => "c", "on" => "2026-02-30" }))
       .to eq(%w[amount:required count:min currency:currency email:email id:uuid kind:enum on:date])
+    expect(rules_of.call({ "amount" => "-5.00", "currency" => "USD" })).to eq(%w[amount:unsigned])
     expect(rules_of.call({ "amount" => "10.5", "currency" => "JPY", "count" => 2.5 })).to eq(%w[amount:money count:integer])
     expect(rules_of.call({ "amount" => 10, "currency" => "USD", "count" => true })).to eq(%w[amount:money count:integer count:min])
     expect(described_class.field_errors(op, { "currency" => "USD" }).first["message"]).to eq("amount is required")

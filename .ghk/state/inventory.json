@@ -1,7 +1,7 @@
 {
-  "$schema": "https://unpkg.com/gherkin-ai@3.8/schemas/state/inventory.schema.json",
+  "$schema": "https://unpkg.com/gherkin-ai@3.9/schemas/state/inventory.schema.json",
   "version": "2",
-  "cliVersion": "3.8.0",
+  "cliVersion": "3.9.0",
   "features": {
     "features/rails_jwt_order.feature": {
       "checksum": "680872ae6bb28968170cd802762b819601d5a5d2df5d8d78f3e9e86fb3d53f7c",
@@ -123,9 +123,9 @@
     {
       "filePath": "app/runtime/contract.rb",
       "type": "test",
-      "checksum": "a8370cd53fc089d5bc51e495928806405d1512b079424dbc73b1cb08ec17d471",
+      "checksum": "5bebea2a65c133f8c665f49ec4527cf2d094da267868a2468c585da268860b3b",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-17T15:05:29.648Z"
+      "generatedAt": "2026-12-24T15:21:52.194Z"
     },
     {
       "filePath": "app/runtime/event_broker.rb",
@@ -298,9 +298,9 @@
     {
       "filePath": "docker-compose.yml",
       "type": "config",
-      "checksum": "28dba82e7d241a8dd76ce84d93b2f9f3e8f2218a6f1a0176ec0a3e9146540086",
+      "checksum": "36f597671821902f2d4614b1181dcb456f7931885ad18cdb24395671326a313a",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-11T01:42:37.517Z"
+      "generatedAt": "2026-12-24T15:21:52.194Z"
     },
     {
       "filePath": "Dockerfile",
@@ -473,9 +473,9 @@
     {
       "filePath": "prompts/rails-jwt-order/brief.md",
       "type": "prompt",
-      "checksum": "a95c6fd2d073b86b1fe1ed624d6552eb3f339a0b5ab75cf8ab15f00a20ef1b59",
+      "checksum": "e85dcb2a205e45e3a8ae774c2d19807f817417bab285280c4d79314f26ebf55b",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-16T03:44:11.704Z"
+      "generatedAt": "2026-12-24T15:21:52.194Z"
     },
     {
       "filePath": "Rakefile",
@@ -529,9 +529,9 @@
     {
       "filePath": "spec/runtime/contract_spec.rb",
       "type": "test",
-      "checksum": "b7c903893cc213e51be4a72b79585a5bf6af5c33e3f5ab8e7d8fad341f439f7e",
+      "checksum": "c96a3a30d5b37be10f5b7542c09ad679ee46345debebee37611106550bd66cbd",
       "feature": "features/rails_jwt_order.feature",
-      "generatedAt": "2026-12-17T15:05:29.648Z"
+      "generatedAt": "2026-12-24T15:21:52.194Z"
     }
   ],
   "executions": []
